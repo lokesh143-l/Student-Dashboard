@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Admin panel{% endblock %}
+{% block content %}
+<section class="page-wrap">
+  <div class="page-heading heading-row"><div><div class="eyebrow"><span class="eyebrow-dot"></span> ADMIN WORKSPACE</div><h1>Student records</h1><p>Search your cohort, filter by readiness, and export records for analysis.</p></div><a class="button button-primary button-small" href="{{ url_for('export_csv') }}">↓ Download CSV</a></div>
+  <div class="admin-toolbar panel">
+    <form class="filter-form" method="get" action="{{ url_for('admin') }}"><label class="search-field"><span aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search ID or student name"></label><label class="select-field"><span class="sr-only">Readiness category</span><select name="readiness"><option value="">All readiness categories</option><option value="Placement Ready" {% if readiness == "Placement Ready" %}selected{% endif %}>Placement Ready</option><option value="Developing" {% if readiness == "Developing" %}selected{% endif %}>Developing</option><option value="Needs Focus" {% if readiness == "Needs Focus" %}selected{% endif %}>Needs Focus</option></select></label><button class="button button-primary button-small" type="submit">Apply filters</button>{% if query or readiness %}<a class="clear-link" href="{{ url_for('admin') }}">Clear</a>{% endif %}</form>
+    <div class="record-count"><b>{{ records|length }}</b> shown <span>·</span> {{ total }} total</div>
+  </div>
+  <div class="panel table-panel"><div class="table-wrap"><table class="data-table student-table"><thead><tr><th>Student</th><th>CGPA</th><th>Programming</th><th>Aptitude</th><th>Technical</th><th>Projects</th><th>Readiness</th><th>Probability</th></tr></thead><tbody>
+    {% for student in records %}
+      <tr><td><a class="student-link" href="{{ url_for('student_detail', record_id=student.id) }}"><b>{{ student.name }}</b><small>{{ student.student_id }}</small></a></td><td>{{ "%.2f"|format(student.cgpa) }}</td><td>{{ "%.0f"|format(student.programming_score) }}</td><td>{{ "%.0f"|format(student.aptitude_score) }}</td><td>{{ "%.0f"|format(student.technical_score) }}</td><td>{{ student.projects }}</td><td><span class="readiness-pill readiness-{{ student.readiness_category|lower|replace(' ', '-') }}">{{ student.readiness_category }}</span></td><td>{{ "%.1f"|format(student.placement_probability * 100) }}%</td></tr>
+    {% else %}
+      <tr><td class="empty-table" colspan="8">No records match these filters. Try a different search.</td></tr>
+    {% endfor %}
+  </tbody></table></div></div>
+  <p class="disclaimer">Student records are stored in the local SQLite database. Synthetic demo data is included for exploration.</p>
+</section>
+{% endblock %}

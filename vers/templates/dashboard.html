@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Student dashboard{% endblock %}
+{% block content %}
+<section class="page-wrap">
+  <div class="page-heading heading-row">
+    <div><div class="eyebrow"><span class="eyebrow-dot"></span> OVERVIEW</div><h1>Student dashboard</h1><p>A snapshot of performance and placement readiness across your cohort.</p></div>
+    <a class="button button-primary button-small" href="{{ url_for('predict') }}">＋ Add a student</a>
+  </div>
+  <div class="metrics-grid">
+    <article class="metric-card"><div class="metric-top"><span>Total students</span><span class="metric-icon icon-blue">◎</span></div><strong>{{ stats.total_students }}</strong><small>Student profiles tracked</small></article>
+    <article class="metric-card"><div class="metric-top"><span>Average CGPA</span><span class="metric-icon icon-lilac">↗</span></div><strong>{{ stats.average_cgpa }}<em> / 10</em></strong><small>Across all student records</small></article>
+    <article class="metric-card"><div class="metric-top"><span>Average aptitude</span><span class="metric-icon icon-orange">◇</span></div><strong>{{ stats.average_aptitude }}<em> / 100</em></strong><small>Reasoning & problem-solving</small></article>
+    <article class="metric-card"><div class="metric-top"><span>Placement ready</span><span class="metric-icon icon-green">✳</span></div><strong>{{ stats.placement_rate }}<em>%</em></strong><small>{{ stats.readiness["Placement Ready"] }} students in this category</small></article>
+  </div>
+  <div class="dashboard-grid">
+    <article class="panel chart-panel"><div class="panel-heading"><div><h2>Readiness distribution</h2><p>Students by estimated readiness category</p></div><span class="panel-menu">•••</span></div><div class="chart-area"><canvas id="readinessChart" aria-label="Placement readiness distribution"></canvas></div></article>
+    <article class="panel chart-panel"><div class="panel-heading"><div><h2>Skill performance</h2><p>Average cohort score by skill</p></div><span class="chart-legend"><i></i> Cohort average</span></div><div class="chart-area"><canvas id="skillsChart" aria-label="Average student skill scores"></canvas></div></article>
+    <article class="panel chart-panel"><div class="panel-heading"><div><h2>CGPA profile</h2><p>Academic performance across the cohort</p></div><a class="text-link" href="{{ url_for('analytics') }}">Explore ↗</a></div><div class="chart-area chart-area-short"><canvas id="cgpaChart" aria-label="Student counts by CGPA band"></canvas></div></article>
+    <article class="panel chart-panel"><div class="panel-heading"><div><h2>Programming performance</h2><p>Students grouped by programming score</p></div><span class="panel-menu">•••</span></div><div class="chart-area chart-area-short"><canvas id="programmingChart" aria-label="Programming score bands"></canvas></div></article>
+  </div>
+  <article class="panel model-panel">
+    <div class="panel-heading"><div><h2>Model evaluation</h2><p>Held-out test results · 240 synthetic test records</p></div><span class="evaluation-tag">80 / 20 split</span></div>
+    <div class="table-wrap"><table class="data-table metric-table"><thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1 score</th><th>Confusion matrix</th></tr></thead><tbody>
+      {% for name, metrics in evaluation.items() %}
+      <tr><td class="table-primary">{{ name }}</td><td>{{ "%.1f"|format(metrics.accuracy * 100) }}%</td><td>{{ "%.1f"|format(metrics.precision * 100) }}%</td><td>{{ "%.1f"|format(metrics.recall * 100) }}%</td><td>{{ "%.1f"|format(metrics.f1 * 100) }}%</td><td class="mono">[[{{ metrics.confusion_matrix[0][0] }}, {{ metrics.confusion_matrix[0][1] }}], [{{ metrics.confusion_matrix[1][0] }}, {{ metrics.confusion_matrix[1][1] }}]]</td></tr>
+      {% endfor %}
+    </tbody></table></div>
+  </article>
+  <p class="disclaimer">Illustrative estimates from synthetic data, for learning and demonstration only. Not a guarantee of placement.</p>
+</section>
+<script>window.dashboardData = {{ chart_data|tojson }};</script>
+{% endblock %}

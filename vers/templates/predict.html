@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Placement readiness prediction{% endblock %}
+{% block content %}
+<section class="page-wrap">
+  <div class="page-heading"><div class="eyebrow"><span class="eyebrow-dot"></span> PERSONAL READINESS</div><h1>A starting point for<br><span class="text-gradient">your next big step.</span></h1><p>Share your current profile for a model-backed estimate and practical recommendations.</p></div>
+  <div class="predict-layout">
+    <form class="panel student-form" method="post" action="{{ url_for('predict') }}">
+      <div class="form-section-heading"><span class="form-step">01</span><div><h2>Student profile</h2><p>Enter your academic and experience details.</p></div></div>
+      <div class="form-grid">
+        <label class="field"><span>Student ID</span><input name="student_id" required maxlength="40" value="{{ form_data.get('student_id', '') }}" placeholder="e.g. STU-1042"></label>
+        <label class="field"><span>Student name</span><input name="name" required maxlength="100" value="{{ form_data.get('name', '') }}" placeholder="Your full name"></label>
+        <label class="field"><span>CGPA <small>0–10</small></span><input type="number" name="cgpa" min="0" max="10" step="0.01" required value="{{ form_data.get('cgpa', '') }}" placeholder="7.50"></label>
+        <label class="field"><span>Programming score <small>0–100</small></span><input type="number" name="programming_score" min="0" max="100" step="1" required value="{{ form_data.get('programming_score', '') }}" placeholder="72"></label>
+        <label class="field"><span>Aptitude score <small>0–100</small></span><input type="number" name="aptitude_score" min="0" max="100" step="1" required value="{{ form_data.get('aptitude_score', '') }}" placeholder="68"></label>
+        <label class="field"><span>Communication score <small>0–100</small></span><input type="number" name="communication_score" min="0" max="100" step="1" required value="{{ form_data.get('communication_score', '') }}" placeholder="75"></label>
+        <label class="field"><span>Technical knowledge <small>0–100</small></span><input type="number" name="technical_score" min="0" max="100" step="1" required value="{{ form_data.get('technical_score', '') }}" placeholder="70"></label>
+        <label class="field"><span>Mock interview score <small>0–100</small></span><input type="number" name="interview_score" min="0" max="100" step="1" required value="{{ form_data.get('interview_score', '') }}" placeholder="66"></label>
+        <label class="field"><span>Number of projects</span><input type="number" name="projects" min="0" max="100" step="1" required value="{{ form_data.get('projects', '') }}" placeholder="2"></label>
+        <label class="field field-checkbox"><input type="checkbox" name="internship_experience" value="1" {% if form_data.get('internship_experience') == '1' %}checked{% endif %}><span><b>Internship experience</b><small>I've completed an internship or equivalent work experience.</small></span></label>
+      </div>
+      <div class="form-submit-row"><p>Your information is saved to this local demo database.</p><button class="button button-primary" type="submit">Generate estimate <span>→</span></button></div>
+    </form>
+    <aside class="predict-aside"><div class="aside-icon">✳</div><span class="eyebrow">THE PATHWAY APPROACH</span><h2>A score is a snapshot.<br>A plan is a way forward.</h2><p>Your estimate comes from a Random Forest trained on 1,200 synthetic student profiles. It’s a learning tool—not a promise or hiring decision.</p><div class="aside-divider"></div><div class="aside-note"><span>01</span><p><b>See your strengths</b><br>Understand the skills contributing to your profile.</p></div><div class="aside-note"><span>02</span><p><b>Focus your effort</b><br>Get tailored ideas based on skills below 65.</p></div><a class="text-link" href="{{ url_for('analytics') }}">Explore the methodology ↗</a></aside>
+  </div>
+  {% if result %}
+  <section class="result-section" aria-live="polite">
+    <div class="result-heading"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR ESTIMATE</div><h2>Prediction result</h2><p>{{ result.student.name }} · {{ result.student.student_id }}</p></div><span class="readiness-pill readiness-{{ result.category|lower|replace(' ', '-') }}">{{ result.category }}</span></div>
+    <div class="result-grid">
+      <article class="panel result-score"><span class="highlight-label">MODEL-ESTIMATED PROBABILITY</span><strong>{{ "%.1f"|format(result.probability * 100) }}<small>%</small></strong><div class="probability-track"><span style="width: {{ result.probability * 100 }}%"></span></div><p>Estimated placement-label probability from the trained Random Forest.</p><a class="text-link" href="{{ url_for('dashboard') }}">See test-set metrics ↗</a></article>
+      <article class="panel recommendation-card"><h3>Your recommended next steps</h3><p>Build momentum in the areas that can benefit most from focused practice.</p>
+        <div class="recommendation-list">{% for item in result.recommendations %}<div class="recommendation-item"><span class="recommendation-score">{{ item.score|round|int }}</span><div><b>{{ item.area }}</b><p>{{ item.message }}</p></div></div>{% endfor %}</div>
+      </article>
+    </div>
+    <p class="disclaimer">This estimate is generated from synthetic training data and is not a guarantee or a real-world employment decision.</p>
+  </section>
+  {% endif %}
+</section>
+{% endblock %}

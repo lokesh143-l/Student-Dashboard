@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{% if is_signup %}Admin sign up{% else %}Admin sign in{% endif %}{% endblock %}
+{% block content %}
+<section class="login-layout">
+  <div class="login-story"><div class="eyebrow"><span class="eyebrow-dot"></span> ADMINISTRATION</div><h1>One place to keep<br><span class="text-gradient">your cohort in view.</span></h1><p>Sign in to search student profiles, filter readiness categories, and export your records.</p><div class="login-illustration"><div class="login-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="login-chart-caption"><i></i> Student progress, at a glance</div></div></div>
+  <section class="panel login-card">
+    <div class="login-card-icon">P</div>
+    <span class="eyebrow">{% if is_signup %}CREATE ADMIN ACCESS{% else %}WELCOME BACK{% endif %}</span>
+    <h2>{% if is_signup %}Create an admin account{% else %}Admin sign in{% endif %}</h2>
+    <p>{% if is_signup %}Set up a secure account to manage student records.{% else %}Use your administrator credentials to continue.{% endif %}</p>
+    <div class="auth-tabs" role="tablist" aria-label="Admin account options">
+      <a class="{% if not is_signup %}active{% endif %}" href="{{ url_for('login') }}" role="tab" aria-selected="{{ 'false' if is_signup else 'true' }}">Sign in</a>
+      <a class="{% if is_signup %}active{% endif %}" href="{{ url_for('signup') }}" role="tab" aria-selected="{{ 'true' if is_signup else 'false' }}">Sign up</a>
+    </div>
+    {% if is_signup %}
+      {% if signup_enabled %}
+        <form method="post" action="{{ url_for('signup') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label class="field"><span>Username</span><input name="username" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9_-]{3,32}" required autofocus placeholder="3–32 letters, numbers, _ or -"></label>
+          <label class="field"><span>Password <small>at least 12 characters</small></span><input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required placeholder="Create a strong password"></label>
+          <label class="field"><span>Confirm password</span><input type="password" name="confirm_password" autocomplete="new-password" minlength="12" maxlength="128" required placeholder="Enter your password again"></label>
+          {% if signup_requires_invite %}<label class="field"><span>Admin invite code</span><input type="password" name="invite_code" autocomplete="off" required placeholder="Enter the invite code"></label>{% endif %}
+          <button class="button button-primary button-full" type="submit">Create admin account <span>→</span></button>
+        </form>
+        {% if not signup_requires_invite %}<div class="login-hint">This creates the initial admin account. Later admin sign-ups require an invite code.</div>{% endif %}
+      {% else %}
+        <div class="signup-closed"><b>Admin sign-up is invite-only.</b><p>Ask an administrator for the invite code, or configure <code>ADMIN_SIGNUP_CODE</code> for this app.</p></div>
+      {% endif %}
+    {% else %}
+      <form method="post" action="{{ url_for('login') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label class="field"><span>Username</span><input name="username" autocomplete="username" required autofocus placeholder="Enter your username"></label>
+        <label class="field"><span>Password</span><input type="password" name="password" autocomplete="current-password" required placeholder="Enter your password"></label>
+        <button class="button button-primary button-full" type="submit">Sign in <span>→</span></button>
+      </form>
+      {% if not signup_requires_invite %}<div class="login-hint">First time here? Use the Sign up tab to create your initial admin account.</div>{% endif %}
+    {% endif %}
+  </section>
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Student placement readiness{% endblock %}
+{% block content %}
+<section class="hero-shell">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> STUDENT SUCCESS, MADE VISIBLE</div>
+    <h1>Turn student potential into <span class="text-gradient">career momentum.</span></h1>
+    <p class="hero-lede">A clearer view of student performance, practical skill gaps, and placement readiness—powered by data science and designed to move you forward.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('predict') }}">Explore your readiness <span>→</span></a>
+      <a class="button button-secondary" href="{{ url_for('dashboard') }}">View dashboard</a>
+    </div>
+    <div class="hero-proof"><span class="avatar-stack"><i>A</i><i>R</i><i>M</i></span><span>Built for student growth, not just scores</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="orb orb-one"></div><div class="orb orb-two"></div>
+    <div class="preview-card">
+      <div class="preview-top"><div><span class="preview-label">READINESS OVERVIEW</span><h3>Your next step, in focus.</h3></div><span class="status-pill"><i></i> Live insights</span></div>
+      <div class="preview-score-row">
+        <div class="score-ring"><div><strong>78</strong><span>readiness</span></div></div>
+        <div class="preview-score-copy"><span>Placement readiness</span><strong>On your way</strong><small>There’s room to grow—and a plan to get there.</small></div>
+      </div>
+      <div class="mini-chart" aria-label="Illustrative skill progress chart">
+        <span style="height:34%"></span><span style="height:48%"></span><span style="height:43%"></span><span style="height:68%"></span><span style="height:59%"></span><span style="height:85%"></span><span style="height:75%"></span><span style="height:100%"></span><span style="height:88%"></span><span style="height:93%"></span><span style="height:76%"></span><span style="height:100%"></span>
+      </div>
+      <div class="preview-chart-labels"><span>Skill progress</span><span>+12.4% this term ↗</span></div>
+      <div class="preview-focus"><span class="focus-icon">✳</span><span><b>Your focus area</b><small>Interview confidence</small></span><span class="focus-arrow">↗</span></div>
+    </div>
+    <div class="floating-note"><span class="note-icon">✦</span><span><b>{{ model_count }} ML models</b><small>working together</small></span></div>
+    <div class="floating-stat"><span class="stat-check">✓</span><span><b>Built for progress</b><small>personalized insights</small></span></div>
+  </div>
+</section>
+<section class="feature-strip">
+  <article><span class="feature-number">01</span><div><h3>See the whole picture</h3><p>Bring academic performance and practical skills into one thoughtful view.</p></div></article>
+  <article><span class="feature-number">02</span><div><h3>Understand your readiness</h3><p>Explore model-backed estimates with transparent evaluation metrics.</p></div></article>
+  <article><span class="feature-number">03</span><div><h3>Know what to do next</h3><p>Get specific, actionable ways to build confidence in your skill gaps.</p></div></article>
+</section>
+<section class="home-bottom">
+  <div><div class="eyebrow">A BETTER WAY FORWARD</div><h2>Progress is a practice.<br><span class="text-gradient">Let’s make it measurable.</span></h2></div>
+  <a class="button button-primary" href="{{ url_for('predict') }}">Get a readiness estimate <span>→</span></a>
+</section>
+{% endblock %}

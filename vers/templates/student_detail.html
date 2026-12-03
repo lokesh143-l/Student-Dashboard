@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} · Student record{% endblock %}
+{% block content %}
+<section class="page-wrap">
+  <div class="page-heading heading-row"><div><a class="back-link" href="{{ url_for('admin') }}">← Back to records</a><div class="eyebrow"><span class="eyebrow-dot"></span> STUDENT PROFILE</div><h1>{{ student.name }}</h1><p>{{ student.student_id }} · Added {{ student.created_at }}</p></div><span class="readiness-pill readiness-{{ student.readiness_category|lower|replace(' ', '-') }}">{{ student.readiness_category }}</span></div>
+  <div class="metrics-grid">
+    <article class="metric-card"><div class="metric-top"><span>Estimated probability</span><span class="metric-icon icon-green">✳</span></div><strong>{{ "%.1f"|format(student.placement_probability * 100) }}<em>%</em></strong><small>Trained Random Forest estimate</small></article>
+    <article class="metric-card"><div class="metric-top"><span>CGPA</span><span class="metric-icon icon-lilac">↗</span></div><strong>{{ "%.2f"|format(student.cgpa) }}<em> / 10</em></strong><small>Academic performance</small></article>
+    <article class="metric-card"><div class="metric-top"><span>Projects</span><span class="metric-icon icon-blue">◇</span></div><strong>{{ student.projects }}</strong><small>{% if student.internship_experience %}Internship experience recorded{% else %}No internship recorded{% endif %}</small></article>
+    <article class="metric-card"><div class="metric-top"><span>Created</span><span class="metric-icon icon-orange">◷</span></div><strong class="date-value">{{ student.created_at[:10] }}</strong><small>Local student record</small></article>
+  </div>
+  <article class="panel profile-panel"><div class="panel-heading"><div><h2>Skill profile</h2><p>Scores out of 100</p></div></div><div class="profile-skill-grid">{% for label, field in [("Programming", "programming_score"), ("Aptitude", "aptitude_score"), ("Communication", "communication_score"), ("Technical knowledge", "technical_score"), ("Mock interview", "interview_score")] %}<div class="profile-skill"><div><span>{{ label }}</span><b>{{ "%.0f"|format(student[field]) }}</b></div><div class="skill-track"><i style="width: {{ student[field] }}%"></i></div></div>{% endfor %}</div></article>
+  <article class="panel profile-panel"><div class="panel-heading"><div><h2>Personalized recommendations</h2><p>Focus areas based on this student profile</p></div></div><div class="recommendation-list">{% for item in recommendations %}<div class="recommendation-item"><span class="recommendation-score">{{ item.score|round|int }}</span><div><b>{{ item.area }}</b><p>{{ item.message }}</p></div></div>{% endfor %}</div></article>
+</section>
+{% endblock %}
